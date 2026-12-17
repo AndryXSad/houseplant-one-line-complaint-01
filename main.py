@@ -22,10 +22,12 @@ def output_path():
 
 
 def main():
+    line = " ".join(LINE.split())
+    assert 1 <= len(line) <= 160, "entry line must fit the 160-char gate"
     path = output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(line + "\n")
 
 
 if __name__ == "__main__":
